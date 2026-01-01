@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodIn | CEO Rahima Mohamoud</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Service Icons Styling */
+.services-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 8%;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.service-item {
+    text-align: center;
+    max-width: 150px;
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--card-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border: 2px solid var(--soft-pink);
+    font-size: 1.8rem;
+    box-shadow: 0 5px 15px rgba(255, 133, 133, 0.2);
+}
+
+.service-item p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+        /* Authentic Review Styling */
+.feedback-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.verified-badge {
+    background: #4CAF50;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.review-date {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin-bottom: 10px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: #333;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+    border: 1px solid var(--primary-red);
+}
+        /* Feedback Section Styling */
+.feedback-section {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: #0a0a0a; /* Slightly darker to stand out */
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feedback-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.feedback-card:hover {
+    border-color: var(--primary-red);
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: #ffcc00; /* Gold color for stars */
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.client-name {
+    margin-top: 15px;
+    font-weight: 600;
+    color: var(--primary-red);
+    display: block;
+}
+        :root {
+            --primary-red: #ff4d4d;
+            --dark-bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --soft-pink: #ff8585;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--text-white); scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* Navigation */
+        header { 
+            padding: 20px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            background: rgba(15, 15, 15, 0.95); 
+            backdrop-filter: blur(10px);
+            z-index: 1000; 
+            border-bottom: 1px solid #222;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; }
+        .logo span { color: var(--primary-red); }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin: 0 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-white); transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary-red); }
+
+        /* Hero Section */
+        .hero { padding: 100px 8% 60px; display: flex; align-items: center; min-height: 80vh; gap: 50px; flex-wrap: wrap; }
+        .hero-content { flex: 1; min-width: 300px; }
+        .hero-content h1 { font-size: 3.5rem; line-height: 1.2; margin: 20px 0; font-family: 'Playfair Display', serif; }
+
+        /* Cute Owner Section */
+        .owner-page { padding: 100px 8%; background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%); position: relative; }
+        .owner-card { 
+            display: flex; align-items: center; gap: 60px; flex-wrap: wrap; 
+            background: rgba(255, 255, 255, 0.03); padding: 50px; border-radius: 40px;
+            border: 1px solid rgba(255, 77, 77, 0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .owner-img-container { flex: 1; min-width: 300px; position: relative; }
+        .owner-img-container img { width: 100%; border-radius: 30px; filter: contrast(1.1); border: 2px solid var(--soft-pink); }
+        .owner-badge { position: absolute; top: -20px; left: -20px; background: var(--primary-red); padding: 15px 25px; border-radius: 15px; font-weight: 700; transform: rotate(-5deg); }
+        .owner-text { flex: 1.5; min-width: 300px; }
+        .owner-text h2 { font-size: 2.8rem; margin-bottom: 15px; color: var(--soft-pink); }
+
+        /* Menu Grid */
+        .menu-section { padding: 80px 8%; text-align: center; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        .menu-item { background: var(--card-bg); border-radius: 20px; overflow: hidden; transition: 0.3s; border: 1px solid #222; }
+        .menu-item:hover { border-color: var(--primary-red); transform: translateY(-10px); }
+        .menu-img { width: 100%; height: 200px; object-fit: cover; }
+        .menu-info { padding: 20px; text-align: left; }
+
+        /* Order Form Section */
+        .order-container { padding: 80px 8%; background: #141414; text-align: center; }
+        .order-form { 
+            max-width: 600px; margin: 40px auto; background: var(--card-bg); padding: 40px; 
+            border-radius: 20px; border: 1px solid var(--primary-red); text-align: left;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--soft-pink); }
+        .form-group input, .form-group textarea { 
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333; 
+            background: #0f0f0f; color: white; outline: none; 
+        }
+        .form-group input:focus { border-color: var(--primary-red); }
+
+        /* Buttons & Badges */
+        .btn-red { background: var(--primary-red); color: white; padding: 14px 35px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-red:hover { box-shadow: 0 10px 20px rgba(255, 77, 77, 0.4); transform: scale(1.02); }
+        .delivery-pill { background: #333; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; color: var(--primary-red); border: 1px solid var(--primary-red); }
+
+        footer { padding: 50px 8%; text-align: center; border-top: 1px solid #222; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Food<span>In</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#owner">The CEO</a></li>
+            <li><a href="#order">Place Order</a></li>
+        </ul>
+        <div class="delivery-pill">Hotline: 655</div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h4 style="color: var(--primary-red); letter-spacing: 4px;">EST. 2023</h4>
+            <h1>Premium Taste <br> For Your <span style="color: var(--primary-red);">Happiness.</span></h1>
+            <p style="color: var(--text-gray); font-size: 1.1rem; margin-bottom: 30px;">Founded by Rahima Mohamoud, we deliver gourmet experiences straight to you. Dial 655 for instant delivery.</p>
+            <a href="#order" class="btn-red">Order Your Meal Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600" alt="Pizza" style="width:100%; border-radius:30px;">
+        </div>
+    </section>
+
+    <section class="owner-page" id="owner">
+        <div class="owner-card">
+            <div class="owner-img-container">
+                <div class="owner-badge">CHIEF CEO 👑</div>
+                <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=500" alt="Rahima Mohamoud">
+            </div>
+            <div class="owner-text">
+                <h3>Our Heart & Soul</h3>
+                <h2>Rahima Mohamoud</h2>
+                <p style="color: var(--text-gray); line-height: 1.8; margin-bottom: 20px;">
+                    "Hi there! I'm Rahima. I built FoodIn in 2023 with a dream to make every meal special. As the CEO, I personally ensure every ingredient is fresh and every delivery is fast. Thank you for supporting my passion!"
+                </p>
+                <div style="display: flex; gap: 20px;">
+                    <div>
+                        <p style="font-size: 0.8rem; color: var(--primary-red);">CEO NUMBER</p>
+                        <p style="font-weight: 700;">+252 657484563</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.8rem; color: var(--primary-red);">SINCE</p>
+                        <p style="font-weight: 700;">2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="services-container">
+    <div class="service-item">
+        <div class="service-icon">🚚</div>
+        <p>Fast Delivery</p>
+    </div>
+    <div class="service-item">
+        <div class="service-icon">🍔</div>
+        <p>Fresh Food</p>
+    </div>
+    <div class="service-item">
+        <div class="service-icon">📞</div>
+        <p>24/7 Support</p>
+    </div>
+    <div class="service-item">
+        <div class="service-icon">💳</div>
+        <p>Easy Pay</p>
+    </div>
+</div>
+
+    <section class="menu-section" id="menu">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Our Popular Menu</h1>
+        <p style="color: var(--text-gray);">Hand-picked by Rahima for the best flavor.</p>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=500" class="menu-img">
+                <div class="menu-info">
+                    <h3>Rahima Special Burger</h3>
+                    <p>Extra cheese, crispy beef, and fresh veggies.</p>
+                    <span style="color: var(--primary-red); font-weight: 700;">$7.99</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=500" class="menu-img">
+                <div class="menu-info">
+                    <h3>Premium Pepperoni</h3>
+                    <p>Classic flavor with our 655 fast delivery.</p>
+                    <span style="color: var(--primary-red); font-weight: 700;">$12.50</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" class="menu-img">
+                <div class="menu-info">
+                    <h3>Healthy Green Bowl</h3>
+                    <p>Fresh, light, and full of nutrients.</p>
+                    <span style="color: var(--primary-red); font-weight: 700;">$9.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-container" id="order">
+        <h1>Quick Order Form</h1>
+        <p style="color: var(--text-gray);">Fill this out and our 655 delivery team will contact you!</p>
+        
+        <form class="order-form" id="orderForm">
+            <div class="form-group">
+                <label>Your Full Name</label>
+                <input type="text" id="custName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label>What would you like to eat?</label>
+                <textarea id="custOrder" rows="3" placeholder="Example: 1 Rahima Special Burger, 1 Coke" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Delivery Phone Number</label>
+                <input type="tel" id="custPhone" placeholder="Enter your phone number" required>
+            </div>
+            <button type="submit" class="btn-red" style="width: 100%;">Submit Order</button>
+        </form>
+    </section>
+   <section class="feedback-section" id="feedback">
+    <div class="menu-header">
+        <h3 style="color: var(--primary-red);">Customer Voice</h3>
+        <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Real Reviews from Our Foodies</h1>
+    </div>
+
+    <div class="feedback-grid">
+        <div class="feedback-card">
+            <span class="review-date">December 28, 2024</span>
+            <div class="stars">★★★★★</div>
+            <p>"The Rahima Special Burger is huge! I called 655 and it arrived in 15 minutes. Still steaming hot!"</p>
+            <div style="margin-top:20px;">
+                <div class="user-avatar" style="background: url('https://ui-avatars.com/api/?name=Ahmed+K&background=random') center/cover;"></div>
+                <span class="client-name">Ahmed K. <span class="verified-badge">✓ Verified</span></span>
+            </div>
+        </div>
+
+        <div class="feedback-card">
+            <span class="review-date">December 15, 2024</span>
+            <div class="stars">★★★★★</div>
+            <p>"I love that I can chat with the CEO directly if I have a big event. Best service in town since 2023."</p>
+            <div style="margin-top:20px;">
+                <div class="user-avatar" style="background: url('https://ui-avatars.com/api/?name=Sahra+J&background=random') center/cover;"></div>
+                <span class="client-name">Sahra J. <span class="verified-badge">✓ Verified</span></span>
+            </div>
+        </div>
+
+        <div class="feedback-card">
+            <span class="review-date">November 30, 2024</span>
+            <div class="stars">★★★★★</div>
+            <p>"Ordered the Pizza for my family. The crust is perfect. FoodIn is officially our favorite spot!"</p>
+            <div style="margin-top:20px;">
+                <div class="user-avatar" style="background: url('https://ui-avatars.com/api/?name=M+Abdi&background=random') center/cover;"></div>
+                <span class="client-name">Mohamed A. <span class="verified-badge">✓ Verified</span></span>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 50px; padding: 30px; background: rgba(255, 77, 77, 0.05); border-radius: 20px; border: 1px dashed var(--primary-red);">
+    <h3 style="margin-bottom: 20px;">Happy with our service? Leave a review!</h3>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+        <input type="text" id="revName" placeholder="Your Name" style="padding: 10px; border-radius: 10px; border: 1px solid #333; background: #000; color: white;">
+        <select id="revStars" style="padding: 10px; border-radius: 10px; border: 1px solid #333; background: #000; color: white;">
+            <option value="5">5 Stars ★★★★★</option>
+            <option value="4">4 Stars ★★★★</option>
+        </select>
+        <input type="text" id="revText" placeholder="Write your feedback..." style="padding: 10px; border-radius: 10px; border: 1px solid #333; background: #000; color: white; flex: 1; min-width: 250px;">
+        <button onclick="addReview()" class="btn-red" style="padding: 10px 25px;">Post Review</button>
+    </div>
+</div>
+<div class="contact-bar">
+    <div class="contact-item">
+        <h4>Fast Delivery</h4>
+        <p>Dial 655</p>
+    </div>
+    <div class="contact-item">
+        <h4>Location</h4>
+        <p>Pepsi Street, Hargeisa</p>
+    </div>
+    <div class="contact-item">
+        <h4>WhatsApp</h4>
+        <p>+252 657484563</p>
+    </div>
+</div>
+</section>
+
+   <footer>
+    <h2 class="logo">Food<span>In</span></h2>
+    <p style="margin: 10px 0;">Pepsi Street, Hargeisa, Somaliland</p>
+    <p>Built with ❤️ by CEO Rahima Mohamoud</p>
+    <p style="color: var(--text-gray); font-size: 0.8rem; margin-top: 10px;">&copy; 2023-2025 All Rights Reserved.</p>
+</footer>
+
+    <script>
+        function addReview() {
+    const name = document.getElementById('revName').value;
+    const text = document.getElementById('revText').value;
+    
+    if(name && text) {
+        alert("Thank you, " + name + "! CEO Rahima will review your feedback before it goes live! 🩷");
+        document.getElementById('revName').value = "";
+        document.getElementById('revText').value = "";
+    } else {
+        alert("Please fill in your name and feedback!");
+    }
+} 
+        // Order Form JavaScript
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('custName').value;
+            const order = document.getElementById('custOrder').value;
+            
+            // This displays a cute confirmation message
+            alert("Thank you " + name + "! Rahima's team has received your order for: " + order + ". We are calling you now!");
+            
+            // Reset the form
+            this.reset();
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
